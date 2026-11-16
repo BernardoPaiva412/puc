@@ -6,8 +6,6 @@ import { prisma } from '@puc/storage';
 
 import bcryptjs from 'bcryptjs'
 
-import dbupdate from '../../../packages/storage/prisma/seed'
-
 const app = express();
 
 const PORT = process.env.PORT || 3000
@@ -38,8 +36,6 @@ app.post('/register', async (req: Request, res: Response): Promise<any> => {
                 password: hashedPassword
             }
         })
-
-        dbupdate()
 
         return res.status(201).json({
             id: newCard.id,
