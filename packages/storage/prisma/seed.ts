@@ -38,14 +38,16 @@ export default async function main(): Promise<void> {
     const futureTastes: Prisma.TasteCreateManyInput[] = []
 
     const seeding = cards.map((card) => {
-        Tastes.map((fTaste) => (
-            pastTastes.some((pTaste) => pTaste.cardId === card.id && pTaste.title === fTaste.title) === true
-            ? null
-            : futureTastes.push({
+        Tastes.forEach((fTaste) => {
+            const exists = pastTastes.some((pTaste) => pTaste.cardId === card.id && pTaste.title === fTaste.title)
+
+            if (exists) return
+
+            futureTastes.push({
                 ...fTaste,
                 cardId: card.id
             })
-        ))
+        })
 
         return prisma.taste.createMany({
             data: futureTastes
