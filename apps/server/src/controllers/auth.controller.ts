@@ -121,7 +121,15 @@
         }
 
         try {
-            const card = await prisma.card.findUnique({ where: { username: username.trim() } });
+            const card = await prisma.card.findUnique({
+                where: { username: username.trim() },
+                select: {
+                    id: true,
+                    username: true,
+                    password: true,
+                    tastes: { orderBy: { id: 'asc' } }
+                }
+            });
 
             if (!card) {
                 res.status(401).json({ error: 'Invalid username or password.' });
@@ -135,7 +143,14 @@
                 return;
             }
 
-            res.status(200).json({ message: "You're welcome, sir!" });
+            res.status(200).json({
+                message: "You're welcome, sir!",
+                card: {
+                    id: card.id,
+                    username: card.username,
+                    tastes: card.tastes
+                }
+            });
         } catch (error) {
             next(error);
         }
