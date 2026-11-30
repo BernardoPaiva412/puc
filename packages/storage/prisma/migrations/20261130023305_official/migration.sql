@@ -24,5 +24,11 @@ CREATE TABLE "Taste" (
 -- CreateIndex
 CREATE UNIQUE INDEX "Card_username_key" ON "Card"("username");
 
+-- CreateIndex
+CREATE INDEX "Taste_cardId_idx" ON "Taste"("cardId");
+
+-- CreateIndex
+CREATE UNIQUE INDEX "Taste_cardId_title_key" ON "Taste"("cardId", "title");
+
 -- AddForeignKey
 ALTER TABLE "Taste" ADD CONSTRAINT "Taste_cardId_fkey" FOREIGN KEY ("cardId") REFERENCES "Card"("id") ON DELETE RESTRICT ON UPDATE CASCADE;

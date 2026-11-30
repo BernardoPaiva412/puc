@@ -3444,6 +3444,7 @@ export namespace Prisma {
 
   export type TasteWhereUniqueInput = Prisma.AtLeast<{
     id?: number
+    cardId_title?: TasteCardIdTitleCompoundUniqueInput
     AND?: TasteWhereInput | TasteWhereInput[]
     OR?: TasteWhereInput[]
     NOT?: TasteWhereInput | TasteWhereInput[]
@@ -3453,7 +3454,7 @@ export namespace Prisma {
     value?: StringFilter<"Taste"> | string
     cardId?: IntFilter<"Taste"> | number
     card?: XOR<CardScalarRelationFilter, CardWhereInput>
-  }, "id">
+  }, "id" | "cardId_title">
 
   export type TasteOrderByWithAggregationInput = {
     id?: SortOrder
@@ -3732,6 +3733,11 @@ export namespace Prisma {
   export type CardScalarRelationFilter = {
     is?: CardWhereInput
     isNot?: CardWhereInput
+  }
+
+  export type TasteCardIdTitleCompoundUniqueInput = {
+    cardId: number
+    title: string
   }
 
   export type TasteCountOrderByAggregateInput = {
